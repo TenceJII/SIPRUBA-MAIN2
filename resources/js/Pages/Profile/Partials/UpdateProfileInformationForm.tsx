@@ -20,6 +20,7 @@ export default function UpdateProfileInformation({
     const { data, setData, patch, errors, processing, recentlySuccessful } =
         useForm({
             name: user.name,
+            nim: user.nim ?? "",
             email: user.email,
         });
 
@@ -56,6 +57,21 @@ export default function UpdateProfileInformation({
                     />
 
                     <InputError className="mt-2" message={errors.name} />
+                </div>
+
+                <div>
+                    <InputLabel htmlFor="nim" value="NIM" />
+
+                    <TextInput
+                        id="nim"
+                        className="mt-1 block w-full"
+                        value={data.nim}
+                        onChange={(e) => setData("nim", e.target.value)}
+                        required={user.role !== "admin"}
+                        autoComplete="off"
+                    />
+
+                    <InputError className="mt-2" message={errors.nim} />
                 </div>
 
                 <div>

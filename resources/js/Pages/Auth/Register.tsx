@@ -9,6 +9,7 @@ import { FormEventHandler } from 'react';
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
+        nim: '',
         email: '',
         password: '',
         password_confirmation: '',
@@ -42,6 +43,22 @@ export default function Register() {
                     />
 
                     <InputError message={errors.name} className="mt-2" />
+                </div>
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="nim" value="NIM" />
+
+                    <TextInput
+                        id="nim"
+                        name="nim"
+                        value={data.nim}
+                        className="mt-1 block w-full"
+                        autoComplete="off"
+                        onChange={(e) => setData('nim', e.target.value)}
+                        required
+                    />
+
+                    <InputError message={errors.nim} className="mt-2" />
                 </div>
 
                 <div className="mt-4">

@@ -14,7 +14,7 @@ class MahasiswaDashboardController extends Controller
      */
     public function index(): Response
     {
-        return Inertia::render('Mahasiswa/Dashboard');
+        return Inertia::render('mahasiswa/index');
     }
 
     /**
@@ -34,14 +34,15 @@ class MahasiswaDashboardController extends Controller
 
         $bookings = Booking::query()
             ->with([
-                'room:id,nama',
-                'item:id,nama',
+                'room:id,name',
+                'item:id,name',
             ])
             ->where('tanggal', '>=', $start)
             ->where('tanggal', '<', $end)
             ->whereIn('status', [
                 'menunggu',
                 'disetujui',
+                'menunggu_pengembalian',
                 'menunggu_survei',
                 'selesai',
             ])
@@ -65,9 +66,9 @@ class MahasiswaDashboardController extends Controller
             $endTime = substr((string) $booking->jam_selesai, 0, 5);
 
             if ($booking->jenis === 'ruangan') {
-                $title = $booking->room?->nama ?? 'Ruangan';
+                $title = $booking->room?->name ?? 'Ruangan';
             } else {
-                $itemName = $booking->item?->nama ?? 'Barang';
+                $itemName = $booking->item?->name ?? 'Barang';
                 $title = $itemName . ' (' . ($booking->jumlah ?? 0) . ')';
             }
 
@@ -76,9 +77,19 @@ class MahasiswaDashboardController extends Controller
                 'title' => $title,
                 'type' => $booking->jenis,
                 'date' => $date,
+                'start' => $date . 'T' . $startTime . ':00',
+                'end' => $date . 'T' . $endTime . ':00',
                 'time' => $startTime . ' - ' . $endTime . ' WITA',
                 'activity' => $booking->keperluan,
-                'status' => $booking->status,
+                'status' => match ($booking->status) {
+                    'menunggu' => 'Menunggu',
+                    'disetujui' => 'Disetujui',
+                    'ditolak' => 'Ditolak',
+                    'menunggu_pengembalian' => 'Menunggu konfirmasi pengembalian',
+                    'menunggu_survei' => 'Menunggu pemeriksaan survei',
+                    'selesai' => 'Selesai',
+                    default => 'Disetujui',
+                },
                 'isMine' => (int) $booking->user_id === (int) $request->user()->id,
             ];
         });

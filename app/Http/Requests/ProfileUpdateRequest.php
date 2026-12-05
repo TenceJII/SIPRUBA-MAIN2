@@ -17,6 +17,13 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'nim' => [
+                Rule::requiredIf($this->user()->role !== 'admin'),
+                'nullable',
+                'string',
+                'max:30',
+                Rule::unique(User::class)->ignore($this->user()->id),
+            ],
             'email' => [
                 'required',
                 'string',

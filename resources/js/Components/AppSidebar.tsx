@@ -55,8 +55,8 @@ export const adminNavigationItems = [
         icon: PenTool,
     },
     {
-        name: "Survei Pengembalian",
-        to: "/admin/survei-pengembalian",
+        name: "Pengembalian Masuk",
+        to: "/admin/pengembalian",
         icon: ClipboardCheck,
     },
     {
@@ -68,10 +68,10 @@ export const adminNavigationItems = [
 
 export const userNavigationItems = [
     { name: "Dashboard", to: "/home", icon: LayoutDashboard },
-    { name: "Katalog Fasilitas", to: "/katalog-fasilitas", icon: Building2 },
-    { name: "Ajukan Peminjaman", to: "/ajukan-peminjaman", icon: CalendarPlus },
-    { name: "Riwayat Peminjaman", to: "/riwayat-peminjaman", icon: History },
-    { name: "Pengembalian", to: "/pengembalian", icon: RotateCcw },
+    { name: "Katalog Fasilitas", to: "/mahasiswa/katalog", icon: Building2 },
+    { name: "Ajukan Peminjaman", to: "/mahasiswa/peminjaman/create", icon: CalendarPlus },
+    { name: "Riwayat Peminjaman", to: "/mahasiswa/peminjaman", icon: History },
+    { name: "Pengembalian", to: "/mahasiswa/pengembalian", icon: RotateCcw },
     { name: "Profil", to: "/profile", icon: UserIcon },
 ];
 
@@ -121,6 +121,8 @@ export function AppSidebar() {
                                         ? url === "/" ||
                                           url === "/home" ||
                                           url === "/dashboard"
+                                        : item.to === "/mahasiswa/peminjaman"
+                                          ? url === item.to
                                         : url.startsWith(item.to);
                                 return (
                                     <SidebarMenuItem key={item.name}>

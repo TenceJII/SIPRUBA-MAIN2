@@ -1,8 +1,13 @@
 import React from "react";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Link } from "@inertiajs/react";
 
-const summary = [
-    { label: "Menunggu validasi", value: 0, detail: "Belum ada pengajuan" },
+const summary = (pendingCount: number) => [
+    {
+        label: "Menunggu validasi",
+        value: pendingCount,
+        detail: "Pengajuan menunggu ditinjau",
+    },
     { label: "Disetujui hari ini", value: 0, detail: "Tidak ada persetujuan" },
     { label: "Survei belum dicek", value: 0, detail: "Belum ada laporan" },
     { label: "Barang rusak", value: 0, detail: "Belum ada laporan rusak" },
@@ -38,7 +43,7 @@ function EmptyState({ children }: { children: React.ReactNode }) {
     );
 }
 
-export default function Dashboard() {
+export default function Dashboard({ pendingCount }: { pendingCount: number }) {
     const today = new Intl.DateTimeFormat("id-ID", {
         weekday: "long",
         day: "numeric",
@@ -60,7 +65,7 @@ export default function Dashboard() {
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                        {summary.map((item) => (
+                        {summary(pendingCount).map((item) => (
                             <section
                                 key={item.label}
                                 className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
@@ -82,7 +87,24 @@ export default function Dashboard() {
                         title="Antrian pengajuan"
                         description="Diurutkan dari yang paling dulu masuk. Indikator bentrok dicek otomatis oleh sistem."
                     >
-                        <EmptyState>Belum ada pengajuan peminjaman.</EmptyState>
+                        {pendingCount > 0 ? (
+                            <div className="flex flex-col items-center gap-3 rounded-lg border border-slate-200 px-4 py-6 text-center">
+                                <p className="text-sm text-slate-700">
+                                    Ada {pendingCount} pengajuan menunggu
+                                    validasi.
+                                </p>
+                                <Link
+                                    href="/admin/pengajuan-masuk"
+                                    className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+                                >
+                                    Tinjau pengajuan
+                                </Link>
+                            </div>
+                        ) : (
+                            <EmptyState>
+                                Belum ada pengajuan peminjaman.
+                            </EmptyState>
+                        )}
                     </SectionCard>
 
                     <div className="grid gap-5 lg:grid-cols-2">

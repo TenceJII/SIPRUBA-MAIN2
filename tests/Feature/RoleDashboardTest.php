@@ -18,7 +18,7 @@ it('keeps the calendar dashboard for mahasiswa users', function () {
     $this->actingAs($mahasiswa)
         ->get('/home')
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('Home'));
+        ->assertInertia(fn (Assert $page) => $page->component('mahasiswa/index'));
 });
 
 it('defaults new users to the mahasiswa role', function () {

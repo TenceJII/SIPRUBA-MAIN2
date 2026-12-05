@@ -21,6 +21,19 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Katalog dan pengajuan peminjaman SIPRUBA
+
+Mahasiswa dapat melihat fasilitas di `/mahasiswa/katalog`, mengirim pengajuan ruangan atau barang, dan memantau statusnya di `/mahasiswa/peminjaman`. Admin meninjau pengajuan di `/admin/pengajuan-masuk`.
+
+Setelah mengambil perubahan, jalankan migrasi dan isi katalog contoh:
+
+```bash
+php artisan migrate
+php artisan db:seed --class="Database\Seeders\FacilitySeeder"
+```
+
+Seeder katalog memuat 14 ruangan Gedung DH dan 4 jenis barang yang disebutkan. Jumlah stok barang adalah nilai contoh; sesuaikan dengan inventaris kampus.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
